@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "recipes": "jiti scripts/gen-recipes.ts",
+    "recipes:check": "jiti scripts/check-recipes.ts",
+    "gif:check": "jiti scripts/check-gif.ts",
+    "player:check": "jiti scripts/check-player.ts",
+    "check": "npm run lint && npm run recipes:check && npm run gif:check && npm run player:check"
   },
   "dependencies": {
     "next": "16.2.12",
