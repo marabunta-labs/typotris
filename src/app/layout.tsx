@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Press_Start_2P } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({
@@ -9,9 +10,9 @@ const pressStart = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
-  title: "Typotris - Mensajes en bloques de Tetris",
+  title: "Typotris – Messages built out of Tetris pieces",
   description:
-    "Transforma letras y mensajes en visuales animados formados por bloques de Tetris cayendo",
+    "Type a message and watch Tetris pieces fall into place, leaving the letters as the gaps between them. Precomputed line clears, five themes, animated GIF export.",
 };
 
 export default function RootLayout({
@@ -20,8 +21,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${pressStart.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${pressStart.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

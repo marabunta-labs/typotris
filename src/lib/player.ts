@@ -31,7 +31,7 @@ import type { GameMove } from "./tetris-solver";
  * message run for eighty-six seconds at the old default speed, which is why nobody ever
  * saw the loop come round.
  */
-export const SPAWN_GAP = 6;
+export const SPAWN_GAP = 10;
 
 /** Ticks a completed row flashes before it goes. */
 const FLASH_TICKS = 4;

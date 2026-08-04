@@ -10,7 +10,7 @@ import { THEMES, DEFAULT_THEME, themeById } from "@/lib/themes";
 const TetrisGrid = dynamic(() => import("@/components/TetrisGrid"), { ssr: false });
 
 const SITE = "https://marabunta-labs.vercel.app";
-const GITHUB = "https://github.com/marabunta-labs";
+const GITHUB = "https://github.com/marabunta-labs/typotris";
 
 const MODES: { id: BuildMode; label: string; blurb: string }[] = [
   {
