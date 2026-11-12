@@ -4,9 +4,11 @@ A Tetris board where the gaps left by the pieces spell your message.
 
 **[▶ Try it live](https://typotris.vercel.app)**
 
-Every character is precomputed as a self-contained unit — a fixed list of drops that stands on a whole divider row and leaves a whole divider row behind — so a message is assembled by stacking them. Nothing is searched at runtime: typing `HOLA MUNDO` renders in under 10 ms.
+Every character is precomputed as a self-contained unit — a fixed list of drops that stands on a whole divider row and leaves a whole divider row behind — so a message is assembled by stacking them. Nothing is searched at runtime: typing `HI WORLD` renders in under 10 ms.
 
-![Typotris demo](media/screenshot.png)
+![Typotris building "HI WORLD"](media/demo.gif)
+
+![Typotris app](media/screenshot.png)
 
 ## How it works
 
