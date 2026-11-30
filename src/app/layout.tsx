@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Press_Start_2P } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import CookieConsent from "@/components/CookieConsent";
+import { DESCRIPTION, HUB_URL, SITE_NAME, SITE_URL, TITLE } from "@/lib/site";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({
@@ -10,9 +12,20 @@ const pressStart = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
-  title: "Typotris – Messages built out of Tetris pieces",
-  description:
-    "Type a message and watch Tetris pieces fall into place, leaving the letters as the gaps between them. Precomputed line clears, five themes, animated GIF export.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image" },
+  authors: [{ name: "Marabunta Labs", url: HUB_URL }],
 };
 
 export default function RootLayout({
@@ -25,6 +38,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <Analytics />
+        <CookieConsent privacyHref="/privacy" lang="en" />
       </body>
     </html>
   );

@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import type { BuildMode } from "@/lib/tetris-solver";
 import type { Axis, GridHandle, Progress, Status } from "@/components/TetrisGrid";
 import SidePanel from "@/components/SidePanel";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import { THEMES, DEFAULT_THEME, themeById } from "@/lib/themes";
 
 const TetrisGrid = dynamic(() => import("@/components/TetrisGrid"), { ssr: false });
@@ -57,7 +59,11 @@ const EMPTY_PROGRESS: Progress = {
   runs: 0,
 };
 
-export default function TypotrisApp() {
+/**
+ * The interactive page. `children` is the server-rendered text that sits between the
+ * app and the footer, so crawlers get it in the HTML without the app changing.
+ */
+export default function TypotrisApp({ children }: { children?: React.ReactNode }) {
   const [input, setInput] = useState("");
   const [showcaseAt, setShowcaseAt] = useState(0);
   const [typed, setTyped] = useState<string | null>(null);
@@ -165,10 +171,20 @@ export default function TypotrisApp() {
           style={{ color: theme.accent, textShadow: `0 0 12px ${theme.accent}70` }}
         >
           TYPOTRIS
+          <span
+            className="mt-1 block text-[9px] font-normal tracking-widest opacity-50"
+            style={{ color: "var(--ink)", textShadow: "none" }}
+          >
+            TETRIS TEXT GENERATOR · THE GAPS THE PIECES LEAVE BEHIND SPELL THE MESSAGE
+          </span>
         </h1>
-        <p className="mt-1 text-[9px] tracking-widest opacity-50">
-          THE GAPS THE PIECES LEAVE BEHIND SPELL THE MESSAGE
-        </p>
+        <a
+          href="#about"
+          className="mt-2 inline-block text-[9px] tracking-widest underline decoration-dotted
+                     underline-offset-4 opacity-60 transition-opacity hover:opacity-100"
+        >
+          HOW IT WORKS ↓
+        </a>
       </header>
 
       {/*
@@ -403,6 +419,8 @@ export default function TypotrisApp() {
         </section>
       </div>
 
+      {children}
+
       <footer
         className="w-full border-t px-4 py-4"
         style={{ borderColor: `${theme.accent}22`, background: `${theme.accent}08` }}
@@ -431,6 +449,20 @@ export default function TypotrisApp() {
           >
             GITHUB
           </a>
+          <span className="opacity-20">·</span>
+          <Link
+            href="/privacy"
+            className="underline decoration-dotted underline-offset-4 opacity-70
+                       transition-opacity hover:opacity-100"
+          >
+            PRIVACY
+          </Link>
+          <CookieSettingsButton
+            className="cursor-pointer underline decoration-dotted underline-offset-4
+                       opacity-70 transition-opacity hover:opacity-100"
+          >
+            MANAGE COOKIES
+          </CookieSettingsButton>
         </div>
       </footer>
     </main>

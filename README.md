@@ -52,6 +52,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Analytics (optional)
+
+Set `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` at build time (for example as a Vercel environment variable) to enable Google Analytics 4. It only loads after the visitor accepts the cookie banner, and without the variable no banner is shown and nothing is loaded. Vercel Web Analytics stays on either way (no cookies). The privacy policy lives at `/privacy`.
+
 ## Scripts
 
 | Script | What it does |
@@ -69,12 +73,22 @@ Open [http://localhost:3000](http://localhost:3000).
 ```
 src/
   app/
-    page.tsx            UI: controls, layout, showcase, footer
+    page.tsx            Server page: JSON-LD, the app and the text under it
+    layout.tsx          Metadata, fonts, analytics and the cookie banner
+    privacy/page.tsx    Privacy and cookie policy
+    robots.ts           robots.txt
+    sitemap.ts          sitemap.xml
+    opengraph-image.png Social card (also twitter-image.png), with .alt.txt files
     globals.css         Themed animated background, grid, scanlines
   components/
+    TypotrisApp.tsx     UI: controls, layout, showcase, footer
+    AboutSection.tsx    Server-rendered text: what it is, how it works, FAQ
+    CookieConsent.tsx   Cookie banner and consent-gated Google Analytics 4
+    CookieSettingsButton.tsx  Reopens the banner (privacy page, footer)
     TetrisGrid.tsx      Canvas, animation loop, imperative handle, solve logic
     SidePanel.tsx       Next-piece queue and score
   lib/
+    site.ts             Production URL, title and description shared by the SEO files
     pixel-font.ts       9×8 font data (letters, digits, punctuation, ornaments)
     unit-layout.ts      Geometry of a stackable unit: rows, parity, notches
     builder.ts          Depth-first tiling search (shared by both modes)
