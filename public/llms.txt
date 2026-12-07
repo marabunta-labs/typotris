@@ -1,0 +1,12 @@
+# Typotris
+
+> Free Tetris text generator: type a message and watch the pieces fall, leaving gaps that spell your letters. Five themes, PNG and animated GIF export.
+
+## Pages
+- [Typotris – Tetris text generator with animated GIF export](https://typotris.vercel.app/): Free Tetris text generator: type a message and watch the pieces fall, leaving gaps that spell your letters. Five themes, PNG and animated GIF export.
+
+## About
+- [Marabunta Labs](https://marabunta-labs.vercel.app/): the lab that builds Typotris and other free tools.
+
+## Optional
+- [Privacy and cookie policy](https://typotris.vercel.app/privacy): How Typotris handles data: your messages and GIFs stay in your browser, Vercel Web Analytics is cookie-free, and Google Analytics only runs if you accept.
