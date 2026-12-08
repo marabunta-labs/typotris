@@ -450,6 +450,21 @@ export default function TypotrisApp({ children }: { children?: React.ReactNode }
             GITHUB
           </a>
           <span className="opacity-20">·</span>
+          <a
+            href="https://ko-fi.com/marabunta"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Support this project with a tip on Ko-fi"
+            aria-label="Support this project with a tip on Ko-fi"
+            onClick={() => {
+              if (typeof window.gtag === "function") window.gtag("event", "kofi_click", { project: "typotris", link_url: "https://ko-fi.com/marabunta" });
+            }}
+            className="underline decoration-dotted underline-offset-4 opacity-70
+                       transition-opacity hover:opacity-100"
+          >
+            ☕ Buy me a coffee
+          </a>
+          <span className="opacity-20">·</span>
           <Link
             href="/privacy"
             className="underline decoration-dotted underline-offset-4 opacity-70
